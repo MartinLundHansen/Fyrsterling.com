@@ -1919,25 +1919,15 @@ const roseGallery =
    selectedType === "Bracelet") &&
   selectedMetal === "Rose Gold";
 
-if (!goldNecklace && !roseGallery) return;
-  const english =
-    window.location.pathname.startsWith("/en/");
+const silverGallery =
+  (selectedType === "Necklace" ||
+   selectedType === "Bracelet") &&
+  selectedMetal === "Silver";
 
-  const mainImage =
-    document.getElementById("mainImage");
+if (!goldNecklace && !roseGallery && !silverGallery) {
+  return;
+}
 
-  if (
-    !mainImage ||
-    document.getElementById("galleryThumbnails") ||
-    document.getElementById("goldGallery")
-  ) {
-    return;
-  }
-
-  const imageContainer =
-    mainImage.closest(".main-image");
-
-  if (!imageContainer) return;
 
 
 const images = [
@@ -1957,30 +1947,34 @@ if (goldNecklace) {
   });
 }
 
-const materialName =
-  goldNecklace ? "guld" : "rose gold";
+const wreathFilename = goldNecklace
+  ? "Krans på guld smykke.PNG"
+  : roseGallery
+    ? "Krans på rose gold smykke.PNG"
+    : "AETERNUM kransen(1).PNG";
+
+const logoFilename = goldNecklace
+  ? "Logo på guld smykke.PNG"
+  : roseGallery
+    ? "Logo på rose gold smykke.PNG"
+    : "Logo på sølv smykke.PNG";
 
 images.push(
   {
     src: "/images/" +
-      encodeURIComponent(
-        "Krans på " + materialName + " smykke.PNG"
-      ),
+      encodeURIComponent(wreathFilename),
     alt: english
       ? "Detail of the AETERNUM wreath"
       : "Detalje af AETERNUM-kransen"
   },
   {
     src: "/images/" +
-      encodeURIComponent(
-        "Logo på " + materialName + " smykke.PNG"
-      ),
+      encodeURIComponent(logoFilename),
     alt: english
       ? "Detail of the FYRSTERLING logo"
       : "Detalje af FYRSTERLING-logoet"
   }
 );
-
 
   let currentImage = 0;
 
