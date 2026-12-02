@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="da">
 <head>
@@ -1910,16 +1909,12 @@ $("purchaseForm").addEventListener("submit", async event => {
   const selectedType = parameters.get("type");
   const selectedMetal = parameters.get("metal");
 
- const goldNecklace =
-  selectedType === "Necklace" &&
-  selectedMetal === "Yellow Gold";
+  const goldNecklace = selectedType === "Necklace" && selectedMetal === "Yellow Gold";
+  const chainJewellery = selectedType === "Necklace" || selectedType === "Bracelet";
+  const roseGallery = chainJewellery && selectedMetal === "Rose Gold";
+  const silverGallery = chainJewellery && selectedMetal === "Silver";
+  if (!goldNecklace && !roseGallery && !silverGallery) return;
 
-const roseGallery =
-  (selectedType === "Necklace" ||
-   selectedType === "Bracelet") &&
-  selectedMetal === "Rose Gold";
-
-if (!goldNecklace && !roseGallery) return;
   const english =
     window.location.pathname.startsWith("/en/");
 
@@ -1939,48 +1934,14 @@ if (!goldNecklace && !roseGallery) return;
 
   if (!imageContainer) return;
 
-
-const images = [
-  {
-    src: mainImage.getAttribute("src"),
-    alt: mainImage.alt
-  }
-];
-
-if (goldNecklace) {
-  images.push({
-    src: "/images/" +
-      encodeURIComponent("Guld halskæde bagfra.jpg"),
-    alt: english
-      ? "AETERNUM necklace viewed from behind"
-      : "AETERNUM halskæde set bagfra"
-  });
-}
-
-const materialName =
-  goldNecklace ? "guld" : "rose gold";
-
-images.push(
-  {
-    src: "/images/" +
-      encodeURIComponent(
-        "Krans på " + materialName + " smykke.PNG"
-      ),
-    alt: english
-      ? "Detail of the AETERNUM wreath"
-      : "Detalje af AETERNUM-kransen"
-  },
-  {
-    src: "/images/" +
-      encodeURIComponent(
-        "Logo på " + materialName + " smykke.PNG"
-      ),
-    alt: english
-      ? "Detail of the FYRSTERLING logo"
-      : "Detalje af FYRSTERLING-logoet"
-  }
-);
-
+  const images = [{ src: mainImage.getAttribute("src"), alt: mainImage.alt }];
+  if (goldNecklace) images.push({ src: "/images/" + encodeURIComponent("Guld halskæde bagfra.jpg"), alt: english ? "AETERNUM necklace viewed from behind" : "AETERNUM halskæde set bagfra" });
+  const wreath = goldNecklace ? "Krans på guld smykke.PNG" : roseGallery ? "Krans på rose gold smykke.PNG" : "AETERNUM kransen(1).PNG";
+  const logo = goldNecklace ? "Logo på guld smykke.PNG" : roseGallery ? "Logo på rose gold smykke.PNG" : "Logo på sølv smykke.PNG";
+  images.push(
+    { src: "/images/" + encodeURIComponent(wreath), alt: english ? "Detail of the AETERNUM wreath" : "Detalje af AETERNUM-kransen" },
+    { src: "/images/" + encodeURIComponent(logo), alt: english ? "Detail of the FYRSTERLING logo" : "Detalje af FYRSTERLING-logoet" }
+  );
 
   let currentImage = 0;
 
