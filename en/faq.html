@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,8 +23,11 @@
   --text: #4a4a4a;
   --line: #e8e8e8;
 }
+
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   background: var(--white);
@@ -33,16 +35,20 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;
 }
+
 a { color: inherit; }
 
 /* HEADER */
 
 .site-header {
+  position: relative;
+  z-index: 100;
   background: #FFFFFF;
   text-align: center;
   padding: 25px 20px 18px;
   border-bottom: 1px solid var(--line);
 }
+
 .logo {
   display: inline-block;
   font-family: Georgia, "Times New Roman", serif;
@@ -52,6 +58,7 @@ a { color: inherit; }
   text-decoration: none;
   margin-bottom: 18px;
 }
+
 .main-nav {
   display: flex;
   justify-content: center;
@@ -59,6 +66,7 @@ a { color: inherit; }
   flex-wrap: wrap;
   gap: 27px;
 }
+
 .main-nav a {
   font-family: "Barlow", Arial, sans-serif;
   font-size: 11px;
@@ -67,10 +75,87 @@ a { color: inherit; }
   text-decoration: none;
   padding-bottom: 5px;
 }
-.main-nav a:hover,
-.main-nav a.active {
+
+.main-nav > a:hover,
+.main-nav > a.active {
   border-bottom: 1px solid var(--navy);
 }
+
+/* JEWELLERY DROPDOWN */
+
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.dropdown-toggle svg {
+  width: 11px;
+  height: 11px;
+  transition: transform .2s ease;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 190px;
+  padding: 19px 0 10px;
+  background: #FFFFFF;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 12px 25px rgba(0,0,0,.06);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, visibility .2s ease;
+  z-index: 200;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 12px 22px;
+  border-bottom: 0 !important;
+  color: var(--navy);
+  font-family: "Barlow", Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+  background: #f5f6f8;
+}
+
+.nav-dropdown.is-open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.nav-dropdown.is-open .dropdown-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* LANGUAGE SWITCH */
+
 .language-switch {
   display: inline-flex;
   align-items: center;
@@ -80,13 +165,16 @@ a { color: inherit; }
   font-size: 11px;
   letter-spacing: 1px;
 }
+
 .language-switch a {
   font-size: 11px;
   letter-spacing: 1px;
 }
+
 .language-switch a[aria-current="page"] {
   border-bottom: 1px solid var(--navy);
 }
+
 .language-divider { color: #999999; }
 
 /* INTRODUCTION */
@@ -97,6 +185,7 @@ a { color: inherit; }
   padding: 43px 24px 48px;
   text-align: center;
 }
+
 .faq-intro h1 {
   margin: 0 0 23px;
   font-family: "Barlow", Arial, sans-serif;
@@ -105,6 +194,7 @@ a { color: inherit; }
   letter-spacing: 2px;
   line-height: 1.25;
 }
+
 .faq-intro p {
   max-width: 650px;
   margin: 0 auto;
@@ -120,7 +210,9 @@ a { color: inherit; }
   margin: 0 auto;
   padding: 0 25px 95px;
 }
+
 .faq-category { margin-bottom: 54px; }
+
 .faq-category h2 {
   margin: 0 0 20px;
   font-family: "Barlow", Arial, sans-serif;
@@ -130,12 +222,15 @@ a { color: inherit; }
   line-height: 1.5;
   text-transform: uppercase;
 }
+
 .faq-item {
   border-bottom: 1px solid var(--line);
 }
+
 .faq-item:first-of-type {
   border-top: 1px solid var(--line);
 }
+
 .faq-item summary {
   display: flex;
   justify-content: space-between;
@@ -150,9 +245,11 @@ a { color: inherit; }
   letter-spacing: 0.2px;
   line-height: 1.6;
 }
+
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
+
 .faq-item summary::after {
   content: "+";
   flex-shrink: 0;
@@ -161,25 +258,32 @@ a { color: inherit; }
   font-weight: 300;
   line-height: 1;
 }
+
 .faq-item[open] summary::after {
   content: "−";
 }
+
 .faq-item summary:hover { color: #004f71; }
+
 .faq-item summary:focus-visible {
   outline: 2px solid var(--navy);
   outline-offset: 4px;
 }
+
 .faq-answer { padding: 0 38px 24px 0; }
+
 .faq-answer p {
   margin: 0;
   color: var(--text);
   font-size: 14px;
   line-height: 1.9;
 }
+
 .faq-answer a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
 .faq-answer a:hover { color: #004f71; }
 
 /* CONTACT SECTION */
@@ -192,11 +296,13 @@ a { color: inherit; }
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
+
 .faq-contact h2 {
   margin: 0 0 17px;
   font-size: 27px;
   font-weight: normal;
 }
+
 .faq-contact p {
   margin: 0 auto 25px;
   max-width: 520px;
@@ -204,6 +310,7 @@ a { color: inherit; }
   font-size: 14px;
   line-height: 1.9;
 }
+
 .contact-button {
   display: inline-block;
   padding: 15px 29px;
@@ -214,6 +321,7 @@ a { color: inherit; }
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
+
 .contact-button:hover {
   background: var(--navy);
   color: #FFFFFF;
@@ -231,52 +339,113 @@ a { color: inherit; }
   letter-spacing: 0.7px;
   line-height: 2;
 }
+
 .site-footer a { text-decoration: none; }
+
 .site-footer a:hover { text-decoration: underline; }
 
 /* MOBILE */
 
 @media (max-width: 700px) {
   .site-header { padding: 22px 15px 16px; }
+
   .logo { font-size: 24px; letter-spacing: 3px; }
+
   .main-nav { gap: 13px; }
+
   .main-nav a {
     font-size: 10px;
     letter-spacing: 0.7px;
   }
+
+  .dropdown-menu {
+    left: 0;
+    transform: none;
+    min-width: 175px;
+  }
+
   .language-switch { margin-left: 3px; gap: 7px; }
+
   .language-switch a { font-size: 10px; }
+
   .faq-intro { padding: 35px 22px 40px; }
+
   .faq-intro h1 {
     font-size: 28px;
     letter-spacing: 1.5px;
   }
+
   .faq-intro p { font-size: 14px; }
+
   .faq-container { padding: 0 22px 65px; }
+
   .faq-category { margin-bottom: 45px; }
+
   .faq-category h2 { font-size: 14px; }
+
   .faq-item summary {
     font-size: 14px;
     padding: 19px 0;
   }
+
   .faq-answer { padding-right: 18px; }
+
   .faq-answer p { font-size: 13px; }
+
   .faq-contact {
     margin: 0 22px 65px;
     padding: 38px 12px;
   }
+
   .faq-contact h2 { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-menu,
+  .dropdown-toggle svg {
+    transition: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header class="site-header">
   <a href="/en/" class="logo">FYRSTERLING</a>
 
   <nav class="main-nav" aria-label="Main navigation">
-    <a href="/en/collection.html">JEWELLERY</a>
+
+    <div class="nav-dropdown" id="jewelleryDropdown">
+      <a href="/en/collection.html">JEWELLERY</a>
+
+      <button
+        type="button"
+        class="dropdown-toggle"
+        id="jewelleryToggle"
+        aria-label="Show jewellery categories"
+        aria-expanded="false"
+        aria-controls="jewelleryMenu"
+      >
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             aria-hidden="true">
+          <path d="M5 9l7 7 7-7"/>
+        </svg>
+      </button>
+
+      <div class="dropdown-menu" id="jewelleryMenu">
+        <a href="/en/collection.html#rings">RINGS</a>
+        <a href="/en/collection.html#bracelets">BRACELETS</a>
+        <a href="/en/collection.html#necklaces">NECKLACES</a>
+        <a href="/en/collection.html#earrings">EARRINGS</a>
+      </div>
+    </div>
+
     <a href="/en/services.html">SERVICES</a>
     <a href="/en/our-story.html">MAISON</a>
     <a href="/en/appointments.html">APPOINTMENTS</a>
@@ -288,6 +457,7 @@ a { color: inherit; }
       <span class="language-divider" aria-hidden="true">|</span>
       <a href="/en/faq.html" lang="en" aria-current="page">EN</a>
     </span>
+
   </nav>
 </header>
 
@@ -660,6 +830,61 @@ a { color: inherit; }
     TERMS &amp; CONDITIONS
   </a>
 </footer>
+
+<!-- DROPDOWN -->
+
+<script>
+  const dropdown =
+    document.getElementById("jewelleryDropdown");
+
+  const toggle =
+    document.getElementById("jewelleryToggle");
+
+  function setDropdownOpen(open) {
+    dropdown.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  toggle.addEventListener("click", function () {
+    setDropdownOpen(
+      !dropdown.classList.contains("is-open")
+    );
+  });
+
+  dropdown.addEventListener("mouseenter", function () {
+    if (window.matchMedia("(hover: hover)").matches) {
+      setDropdownOpen(true);
+    }
+  });
+
+  dropdown.addEventListener("mouseleave", function () {
+    if (!dropdown.contains(document.activeElement)) {
+      setDropdownOpen(false);
+    }
+  });
+
+  dropdown.addEventListener("focusout", function (event) {
+    if (!dropdown.contains(event.relatedTarget)) {
+      setDropdownOpen(false);
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!dropdown.contains(event.target)) {
+      setDropdownOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (
+      event.key === "Escape" &&
+      dropdown.classList.contains("is-open")
+    ) {
+      setDropdownOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
 
 </body>
 </html>
