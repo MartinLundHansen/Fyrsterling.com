@@ -1910,13 +1910,16 @@ $("purchaseForm").addEventListener("submit", async event => {
   const selectedType = parameters.get("type");
   const selectedMetal = parameters.get("metal");
 
-  if (
-    selectedType !== "Necklace" ||
-    selectedMetal !== "Yellow Gold"
-  ) {
-    return;
-  }
+ const goldNecklace =
+  selectedType === "Necklace" &&
+  selectedMetal === "Yellow Gold";
 
+const roseGallery =
+  (selectedType === "Necklace" ||
+   selectedType === "Bracelet") &&
+  selectedMetal === "Rose Gold";
+
+if (!goldNecklace && !roseGallery) return;
   const english =
     window.location.pathname.startsWith("/en/");
 
@@ -1936,35 +1939,48 @@ $("purchaseForm").addEventListener("submit", async event => {
 
   if (!imageContainer) return;
 
-  const images = [
-    {
-      src: mainImage.getAttribute("src"),
-      alt: english
-        ? "AETERNUM necklace in 14K yellow gold"
-        : "AETERNUM halskæde i 14 karat guld"
-    },
-    {
-      src: "/images/" +
-        encodeURIComponent("Guld halskæde bagfra.jpg"),
-      alt: english
-        ? "AETERNUM necklace viewed from behind"
-        : "AETERNUM halskæde set bagfra"
-    },
-    {
-      src: "/images/" +
-        encodeURIComponent("Krans på guld smykke.PNG"),
-      alt: english
-        ? "Detail of the AETERNUM wreath"
-        : "Detalje af AETERNUM-kransen"
-    },
-    {
-      src: "/images/" +
-        encodeURIComponent("Logo på guld smykke.PNG"),
-      alt: english
-        ? "Detail of the FYRSTERLING logo"
-        : "Detalje af FYRSTERLING-logoet"
-    }
-  ];
+
+const images = [
+  {
+    src: mainImage.getAttribute("src"),
+    alt: mainImage.alt
+  }
+];
+
+if (goldNecklace) {
+  images.push({
+    src: "/images/" +
+      encodeURIComponent("Guld halskæde bagfra.jpg"),
+    alt: english
+      ? "AETERNUM necklace viewed from behind"
+      : "AETERNUM halskæde set bagfra"
+  });
+}
+
+const materialName =
+  goldNecklace ? "guld" : "rose gold";
+
+images.push(
+  {
+    src: "/images/" +
+      encodeURIComponent(
+        "Krans på " + materialName + " smykke.PNG"
+      ),
+    alt: english
+      ? "Detail of the AETERNUM wreath"
+      : "Detalje af AETERNUM-kransen"
+  },
+  {
+    src: "/images/" +
+      encodeURIComponent(
+        "Logo på " + materialName + " smykke.PNG"
+      ),
+    alt: english
+      ? "Detail of the FYRSTERLING logo"
+      : "Detalje af FYRSTERLING-logoet"
+  }
+);
+
 
   let currentImage = 0;
 
