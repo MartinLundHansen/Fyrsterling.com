@@ -1474,11 +1474,211 @@ $("mainImage").src = imagePath(metal);
 $("mainImage").alt =
   productName + " – " + t.metalNames[metal];
 
-document.title = productName + " | FYRSTERLING";
+/* ADVANCED PRODUCT SEO */
 
-document.querySelector(
-  'meta[name="description"]'
-).content = t.descriptions[type];
+const seoTypes = isEnglish ? {
+  Ring: "Ring",
+  Necklace: "Necklace",
+  Earrings: "Earrings",
+  Bracelet: "Bracelet"
+} : {
+  Ring: "Ring",
+  Necklace: "Halskæde",
+  Earrings: "Øreringe",
+  Bracelet: "Armbånd"
+};
+
+const seoMetals = isEnglish ? {
+  "Yellow Gold": "14K Yellow Gold",
+  "Rose Gold": "14K Rose Gold",
+  Silver: "Sterling Silver"
+} : {
+  "Yellow Gold": "14 karat guld",
+  "Rose Gold": "14 karat rosaguld",
+  Silver: "Sterlingsølv"
+};
+
+const seoName =
+  "AETERNUM " + seoTypes[type] +
+  " – " + seoMetals[metal];
+
+const seoTitle = seoName + " | FYRSTERLING";
+
+const seoDescription =
+  seoName + ". " +
+  t.materialDetails[metal] + ". " +
+  t.diamonds[type] + ". " +
+  (isEnglish
+    ? "Discover fine jewellery by FYRSTERLING."
+    : "Oplev eksklusive smykker fra FYRSTERLING.");
+
+const seoUrl = origin + productUrl(lang);
+const seoImage = origin + imagePath(metal);
+
+document.title = seoTitle;
+
+function setSeoMeta(attribute, key, content) {
+  let tag = document.head.querySelector(
+    `meta[${attribute}="${key}"]`
+  );
+
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute(attribute, key);
+    document.head.appendChild(tag);
+  }
+
+  tag.setAttribute("content", content);
+}
+
+/* META DESCRIPTION */
+
+setSeoMeta("name", "description", seoDescription);
+
+setSeoMeta(
+  "name",
+  "robots",
+  "index, follow, max-image-preview:large"
+);
+
+/* OPEN GRAPH */
+
+setSeoMeta("property", "og:type", "product");
+setSeoMeta("property", "og:site_name", "FYRSTERLING");
+setSeoMeta("property", "og:title", seoTitle);
+setSeoMeta("property", "og:description", seoDescription);
+setSeoMeta("property", "og:url", seoUrl);
+setSeoMeta("property", "og:image", seoImage);
+setSeoMeta("property", "og:image:alt", seoName);
+
+setSeoMeta(
+  "property",
+  "og:locale",
+  isEnglish ? "en_GB" : "da_DK"
+);
+
+setSeoMeta(
+  "property",
+  "og:locale:alternate",
+  isEnglish ? "da_DK" : "en_GB"
+);
+
+setSeoMeta(
+  "property",
+  "product:price:amount",
+  String(prices[type][metal])
+);
+
+setSeoMeta(
+  "property",
+  "product:price:currency",
+  "DKK"
+);
+
+/* SOCIAL MEDIA */
+
+setSeoMeta("name", "twitter:card", "summary_large_image");
+setSeoMeta("name", "twitter:title", seoTitle);
+setSeoMeta("name", "twitter:description", seoDescription);
+setSeoMeta("name", "twitter:image", seoImage);
+
+/* STRUCTURED PRODUCT DATA */
+
+const productStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": seoUrl + "#product",
+      "name": seoName,
+      "url": seoUrl,
+      "image": [seoImage],
+      "description":
+        t.descriptions[type] + " " +
+        t.materialDetails[metal] + ".",
+      "brand": {
+        "@type": "Brand",
+        "@id": origin + "/#brand",
+        "name": "FYRSTERLING"
+      },
+      "material": t.materialDetails[metal],
+      "category": seoTypes[type],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": isEnglish ? "Collection" : "Kollektion",
+          "value": "AETERNUM"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": isEnglish ? "Diamond" : "Diamant",
+          "value": t.diamonds[type]
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "url": seoUrl,
+        "priceCurrency": "DKK",
+        "price": prices[type][metal],
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@type": "Organization",
+          "@id": origin + "/#organization",
+          "name": "FYRSTERLING"
+        }
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": seoUrl + "#webpage",
+      "url": seoUrl,
+      "name": seoTitle,
+      "inLanguage": lang,
+      "isPartOf": {
+        "@id": origin + "/#website"
+      },
+      "mainEntity": {
+        "@id": seoUrl + "#product"
+      },
+      "breadcrumb": {
+        "@id": seoUrl + "#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": seoUrl + "#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FYRSTERLING",
+          "item": origin + (isEnglish ? "/en/" : "/")
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AETERNUM",
+          "item": origin + localPath("/collection.html")
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": seoName,
+          "item": seoUrl
+        }
+      ]
+    }
+  ]
+};
+
+const productSeoScript = document.createElement("script");
+
+productSeoScript.type = "application/ld+json";
+productSeoScript.id = "productStructuredData";
+productSeoScript.textContent =
+  JSON.stringify(productStructuredData);
+
+document.head.appendChild(productSeoScript);
 
 /* METAL VARIANTS */
 
