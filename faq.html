@@ -4,14 +4,135 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Ofte stillede spørgsmål | FYRSTERLING</title>
+<title>FAQ | Smykker, Diamanter &amp; Smykkepleje | FYRSTERLING</title>
+
+<meta name="description" content="Find svar på spørgsmål om FYRSTERLINGs eksklusive smykker, laboratoriedyrkede diamanter, 14 karat guld, sterlingsølv, gravering, smykkepleje og køb.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+
 <link rel="icon" type="image/png" href="/images/favicon.png?v=4">
-<meta name="description" content="Find svar på spørgsmål om FYRSTERLING smykker, laboratoriedyrkede diamanter, 14 karat guld, gravering, smykkepleje, levering og private showroomaftaler.">
 
 <link rel="canonical" href="https://fyrsterling.com/faq.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/faq.html">
 <link rel="alternate" hreflang="en" href="https://fyrsterling.com/en/faq.html">
 <link rel="alternate" hreflang="x-default" href="https://fyrsterling.com/faq.html">
+
+<!-- OPEN GRAPH -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FYRSTERLING">
+<meta property="og:locale" content="da_DK">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://fyrsterling.com/faq.html">
+<meta property="og:title" content="FAQ | Smykker, Diamanter &amp; Smykkepleje | FYRSTERLING">
+<meta property="og:description" content="Find svar på ofte stillede spørgsmål om FYRSTERLINGs smykker, diamanter, materialer, personlig gravering, smykkepleje og private showroomaftaler.">
+<meta property="og:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
+<meta property="og:image:alt" content="AETERNUM smykkekollektion fra FYRSTERLING">
+
+<!-- SOCIAL MEDIA -->
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ | Smykker, Diamanter &amp; Smykkepleje | FYRSTERLING">
+<meta name="twitter:description" content="Alt om FYRSTERLINGs smykker, laboratoriedyrkede diamanter, materialer, gravering, smykkepleje og køb.">
+<meta name="twitter:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
+
+<!-- STRUCTURED DATA -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://fyrsterling.com/faq.html#webpage",
+      "url": "https://fyrsterling.com/faq.html",
+      "name": "FAQ | Smykker, Diamanter & Smykkepleje | FYRSTERLING",
+      "description": "Ofte stillede spørgsmål om FYRSTERLINGs smykker, laboratoriedyrkede diamanter, materialer, personlig gravering, smykkepleje, køb og private showroomaftaler.",
+      "inLanguage": "da",
+      "isPartOf": {
+        "@id": "https://fyrsterling.com/#website"
+      },
+      "publisher": {
+        "@id": "https://fyrsterling.com/#organization"
+      },
+      "about": {
+        "@id": "https://fyrsterling.com/#brand"
+      },
+      "breadcrumb": {
+        "@id": "https://fyrsterling.com/faq.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fyrsterling.com/faq.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FYRSTERLING",
+          "item": "https://fyrsterling.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://fyrsterling.com/faq.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- AUTOMATIC FAQ STRUCTURED DATA -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const faqQuestions = Array.from(
+    document.querySelectorAll(".faq-item")
+  ).map(function (item) {
+
+    const question = item.querySelector("summary");
+    const answer = item.querySelector(".faq-answer");
+
+    if (!question || !answer) {
+      return null;
+    }
+
+    return {
+      "@type": "Question",
+      "name": question.textContent
+        .replace(/\s+/g, " ")
+        .trim(),
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": answer.textContent
+          .replace(/\s+/g, " ")
+          .trim()
+      }
+    };
+
+  }).filter(Boolean);
+
+  const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://fyrsterling.com/faq.html#webpage",
+    "mainEntity": faqQuestions
+  };
+
+  const faqSeoScript = document.createElement("script");
+
+  faqSeoScript.type = "application/ld+json";
+  faqSeoScript.id = "faqStructuredData";
+  faqSeoScript.textContent =
+    JSON.stringify(faqStructuredData);
+
+  document.head.appendChild(faqSeoScript);
+
+});
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
