@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- DANISH WEBSITE -->
+
   <url>
     <loc>https://fyrsterling.com/</loc>
   </url>
@@ -8,6 +10,64 @@
   <url>
     <loc>https://fyrsterling.com/collection.html</loc>
   </url>
+
+  <!-- DANISH RINGS -->
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Ring&amp;metal=Yellow+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Ring&amp;metal=Rose+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Ring&amp;metal=Silver</loc>
+  </url>
+
+  <!-- DANISH BRACELETS -->
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Bracelet&amp;metal=Yellow+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Bracelet&amp;metal=Rose+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Bracelet&amp;metal=Silver</loc>
+  </url>
+
+  <!-- DANISH NECKLACES -->
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Necklace&amp;metal=Yellow+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Necklace&amp;metal=Rose+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Necklace&amp;metal=Silver</loc>
+  </url>
+
+  <!-- DANISH EARRINGS -->
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Earrings&amp;metal=Yellow+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Earrings&amp;metal=Rose+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/product.html?type=Earrings&amp;metal=Silver</loc>
+  </url>
+
+  <!-- DANISH INFORMATION PAGES -->
 
   <url>
     <loc>https://fyrsterling.com/services.html</loc>
@@ -53,9 +113,7 @@
     <loc>https://fyrsterling.com/privacy-policy.html</loc>
   </url>
 
-  <url>
-    <loc>https://fyrsterling.com/product.html</loc>
-  </url>
+  <!-- ENGLISH WEBSITE -->
 
   <url>
     <loc>https://fyrsterling.com/en/</loc>
@@ -64,6 +122,64 @@
   <url>
     <loc>https://fyrsterling.com/en/collection.html</loc>
   </url>
+
+  <!-- ENGLISH RINGS -->
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Ring&amp;metal=Yellow+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Ring&amp;metal=Rose+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Ring&amp;metal=Silver</loc>
+  </url>
+
+  <!-- ENGLISH BRACELETS -->
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Bracelet&amp;metal=Yellow+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Bracelet&amp;metal=Rose+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Bracelet&amp;metal=Silver</loc>
+  </url>
+
+  <!-- ENGLISH NECKLACES -->
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Necklace&amp;metal=Yellow+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Necklace&amp;metal=Rose+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Necklace&amp;metal=Silver</loc>
+  </url>
+
+  <!-- ENGLISH EARRINGS -->
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Earrings&amp;metal=Yellow+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Earrings&amp;metal=Rose+Gold</loc>
+  </url>
+
+  <url>
+    <loc>https://fyrsterling.com/en/product.html?type=Earrings&amp;metal=Silver</loc>
+  </url>
+
+  <!-- ENGLISH INFORMATION PAGES -->
 
   <url>
     <loc>https://fyrsterling.com/en/services.html</loc>
@@ -107,10 +223,6 @@
 
   <url>
     <loc>https://fyrsterling.com/en/privacy-policy.html</loc>
-  </url>
-
-  <url>
-    <loc>https://fyrsterling.com/en/product.html</loc>
   </url>
 
 </urlset>
