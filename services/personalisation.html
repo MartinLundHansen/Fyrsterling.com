@@ -10,7 +10,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/services/personalisation.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/services/personalisation.html">
@@ -572,7 +572,7 @@
         <div>
           <span class="eyebrow">FYRSTERLING SERVICES</span>
 
-          <h1>Personlig Gravering</h1>
+          <h1>Personlig gravering</h1>
 
           <div class="subtitle">
             Gør dit smykke helt personligt
@@ -609,7 +609,7 @@
           og prisen oplyses efter forespørgsel.
         </p>
 
-        <h2>Forespørgsel om Gravering</h2>
+        <h2>Forespørgsel om gravering</h2>
 
         <p>
           Kontakt os på
@@ -641,7 +641,13 @@
     <a href="mailto:info@fyrsterling.com">
       INFO@FYRSTERLING.COM
     </a>
-  </footer>
+
+  &nbsp; | &nbsp;
+  <a href="/terms-and-conditions.html">HANDELSBETINGELSER</a>
+
+  &nbsp; | &nbsp;
+  <a href="/privacy-policy.html">PRIVATLIVSPOLITIK</a>
+</footer>
 
   <!-- JEWELLERY DROPDOWN SCRIPT -->
 
@@ -658,13 +664,14 @@
       setDropdownOpen(!dropdown.classList.contains("is-open"));
     });
 
-    dropdown.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) {
+    dropdown.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
         setDropdownOpen(true);
       }
     });
 
-    dropdown.addEventListener("mouseleave", function () {
+    dropdown.addEventListener("pointerleave", function (event) {
+      if (event.pointerType !== "mouse") return;
       if (!dropdown.contains(document.activeElement)) {
         setDropdownOpen(false);
       }
@@ -687,8 +694,8 @@
         event.key === "Escape" &&
         dropdown.classList.contains("is-open")
       ) {
-        setDropdownOpen(false);
         toggle.focus();
+        setDropdownOpen(false);
       }
     });
 

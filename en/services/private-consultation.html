@@ -10,7 +10,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/en/services/private-consultation.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/services/private-consultation.html">
@@ -26,7 +26,7 @@
 <meta property="og:url" content="https://fyrsterling.com/en/services/private-consultation.html">
 <meta property="og:title" content="Private Jewellery Consultation in Odense | FYRSTERLING">
 <meta property="og:description" content="An experience as personal as the jewellery itself. Discover FYRSTERLING fine jewellery through a complimentary private consultation at our showroom in Odense, Denmark.">
-<meta property="og:image" content="https://fyrsterling.com/images/Book%20tid.PNG">
+<meta property="og:image" content="https://fyrsterling.com/images/Book%20tid.jpg">
 <meta property="og:image:alt" content="Private jewellery presentation at the FYRSTERLING showroom">
 
 <!-- SOCIAL MEDIA -->
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Private Jewellery Consultation in Odense | FYRSTERLING">
 <meta name="twitter:description" content="Explore FYRSTERLING fine jewellery with personal guidance during a complimentary private showroom appointment in Odense, Denmark.">
-<meta name="twitter:image" content="https://fyrsterling.com/images/Book%20tid.PNG">
+<meta name="twitter:image" content="https://fyrsterling.com/images/Book%20tid.jpg">
 
 <!-- STRUCTURED DATA -->
 
@@ -60,7 +60,7 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://fyrsterling.com/images/Book%20tid.PNG"
+        "url": "https://fyrsterling.com/images/Book%20tid.jpg"
       },
       "breadcrumb": {
         "@id": "https://fyrsterling.com/en/services/private-consultation.html#breadcrumb"
@@ -569,7 +569,7 @@
       <section class="hero">
 
         <img
-          src="/images/Book%20tid.PNG"
+          src="/images/Book%20tid.jpg"
           alt="Private jewellery presentation at FYRSTERLING showroom"
         >
 
@@ -602,7 +602,7 @@
 
         <p>
           Each private consultation lasts approximately
-          60 minutes and is offered complimentary.
+          60 minutes and is complimentary.
         </p>
 
         <h2>Visit Our Showroom</h2>
@@ -636,7 +636,13 @@
     <a href="mailto:info@fyrsterling.com">
       INFO@FYRSTERLING.COM
     </a>
-  </footer>
+
+  &nbsp; | &nbsp;
+  <a href="/en/terms-and-conditions.html">TERMS &amp; CONDITIONS</a>
+
+  &nbsp; | &nbsp;
+  <a href="/en/privacy-policy.html">PRIVACY POLICY</a>
+</footer>
 
   <!-- JEWELLERY DROPDOWN SCRIPT -->
 
@@ -653,13 +659,14 @@
       setDropdownOpen(!dropdown.classList.contains("is-open"));
     });
 
-    dropdown.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) {
+    dropdown.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
         setDropdownOpen(true);
       }
     });
 
-    dropdown.addEventListener("mouseleave", function () {
+    dropdown.addEventListener("pointerleave", function (event) {
+      if (event.pointerType !== "mouse") return;
       if (!dropdown.contains(document.activeElement)) {
         setDropdownOpen(false);
       }
@@ -682,8 +689,8 @@
         event.key === "Escape" &&
         dropdown.classList.contains("is-open")
       ) {
-        setDropdownOpen(false);
         toggle.focus();
+        setDropdownOpen(false);
       }
     });
 

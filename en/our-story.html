@@ -10,7 +10,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/en/our-story.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/our-story.html">
@@ -702,7 +702,7 @@
       </div>
 
       <div class="prose">
-        <p>In 2024, Mie founded FYRSTERLING Clinic — the first chapter in what she envisioned as the FYRSTERLING universe.</p>
+        <p>In 2024, Mie founded Fyrsterling Clinic — the first chapter in what she envisioned as the FYRSTERLING universe.</p>
 
         <p>From the very beginning, her ambition was clear: nothing less than exceptional would do.</p>
 
@@ -712,7 +712,7 @@
           And above all, an extraordinary level of personal service.
         </p>
 
-        <p>As FYRSTERLING Clinic flourished and gradually expanded, one thing remained unchanged: the attention, care and personal experience offered to every individual who walked through its doors.</p>
+        <p>As Fyrsterling Clinic flourished and gradually expanded, one thing remained unchanged: the attention, care and personal experience offered to every individual who walked through its doors.</p>
       </div>
 
       <div class="clinic-layout">
@@ -724,7 +724,7 @@
 
           <img
             src="/images/sygeplejerske-vurderer-kundens-hud.jpg"
-            alt="Personal consultation at FYRSTERLING Clinic"
+            alt="Personal consultation at Fyrsterling Clinic"
             loading="lazy"
           >
         </div>
@@ -748,7 +748,7 @@
       </div>
 
       <div class="prose">
-        <p>With FYRSTERLING Clinic established on a strong foundation, Mie was ready to pursue another lifelong passion: fine jewellery.</p>
+        <p>With Fyrsterling Clinic established on a strong foundation, Mie was ready to pursue another lifelong passion: fine jewellery.</p>
 
         <p>Jewellery had always held a special place in her heart. She believed that the pieces we choose to wear reveal something about who we are — our personality, our memories, our relationships and the moments that define us.</p>
 
@@ -767,7 +767,7 @@
 
       <img
         class="product-photo"
-        src="/images/Flyvende%20boks.PNG"
+        src="/images/Flyvende%20boks.jpg"
         alt="FYRSTERLING jewellery presentation box"
         loading="lazy"
       >
@@ -816,7 +816,7 @@
 
       <img
         class="aeternum-photo"
-        src="/images/AETERNUM%20kransen.PNG"
+        src="/images/Krans%20p%C3%A5%20guld%20smykke.jpg"
         alt="AETERNUM jewellery by FYRSTERLING"
         loading="lazy"
       >
@@ -874,6 +874,22 @@
 
   </main>
 
+<!-- FOOTER -->
+
+<style>
+.site-footer { background:#FFFFFF; border-top:1px solid #e8e8e8; text-align:center; padding:28px 20px; font-family:"Barlow",Arial,sans-serif; font-size:11px; letter-spacing:.7px; line-height:2; color:#142a46; }
+.site-footer a { color:inherit; text-decoration:none; }
+.site-footer a:hover { text-decoration:underline; }
+</style>
+<footer class="site-footer">
+  FYRSTERLING &nbsp; | &nbsp;
+  <a href="mailto:info@fyrsterling.com">INFO@FYRSTERLING.COM</a>
+  &nbsp; | &nbsp;
+  <a href="/en/terms-and-conditions.html">TERMS &amp; CONDITIONS</a>
+  &nbsp; | &nbsp;
+  <a href="/en/privacy-policy.html">PRIVACY POLICY</a>
+</footer>
+
   <!-- DROPDOWN -->
 
   <script>
@@ -894,13 +910,14 @@
       );
     });
 
-    dropdown.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) {
+    dropdown.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
         setDropdownOpen(true);
       }
     });
 
-    dropdown.addEventListener("mouseleave", function () {
+    dropdown.addEventListener("pointerleave", function (event) {
+      if (event.pointerType !== "mouse") return;
       if (!dropdown.contains(document.activeElement)) {
         setDropdownOpen(false);
       }
@@ -923,8 +940,8 @@
         event.key === "Escape" &&
         dropdown.classList.contains("is-open")
       ) {
-        setDropdownOpen(false);
         toggle.focus();
+        setDropdownOpen(false);
       }
     });
   </script>

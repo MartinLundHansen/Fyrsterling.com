@@ -11,7 +11,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/privacy-policy.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/privacy-policy.html">
@@ -28,7 +28,7 @@
 <meta property="og:title" content="Privatlivspolitik &amp; Persondatabeskyttelse | FYRSTERLING">
 <meta property="og:description" content="Læs hvordan FYRSTERLING behandler og beskytter dine personoplysninger, og få information om dine rettigheder efter databeskyttelsesreglerne.">
 <meta property="og:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
-<meta property="og:image:alt" content="FYRSTERLING AETERNUM smykkekollektion">
+<meta property="og:image:alt" content="FYRSTERLING AETERNUM-smykkekollektion">
 
 <!-- SOCIAL MEDIA -->
 
@@ -1325,13 +1325,14 @@ a {
     setDropdownOpen(!dropdown.classList.contains("is-open"));
   });
 
-  dropdown.addEventListener("mouseenter", function () {
-    if (window.matchMedia("(hover: hover)").matches) {
+  dropdown.addEventListener("pointerenter", function (event) {
+    if (event.pointerType === "mouse") {
       setDropdownOpen(true);
     }
   });
 
-  dropdown.addEventListener("mouseleave", function () {
+  dropdown.addEventListener("pointerleave", function (event) {
+    if (event.pointerType !== "mouse") return;
     if (!dropdown.contains(document.activeElement)) {
       setDropdownOpen(false);
     }
@@ -1354,8 +1355,8 @@ a {
       event.key === "Escape" &&
       dropdown.classList.contains("is-open")
     ) {
-      setDropdownOpen(false);
       toggle.focus();
+      setDropdownOpen(false);
     }
   });
 

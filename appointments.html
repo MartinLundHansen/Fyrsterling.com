@@ -10,7 +10,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/appointments.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/appointments.html">
@@ -26,7 +26,7 @@
 <meta property="og:url" content="https://fyrsterling.com/appointments.html">
 <meta property="og:title" content="Privat Smykkeshowroom i Odense | Book Tid | FYRSTERLING">
 <meta property="og:description" content="En personlig invitation til FYRSTERLING. Oplev vores eksklusive smykker og diamanter ved en privat smykkeaftale i Odense.">
-<meta property="og:image" content="https://fyrsterling.com/images/Book%20tid.PNG">
+<meta property="og:image" content="https://fyrsterling.com/images/Book%20tid.jpg">
 <meta property="og:image:alt" content="Personlig præsentation af eksklusive FYRSTERLING-smykker">
 
 <!-- SOCIAL MEDIA -->
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privat Smykkeshowroom i Odense | Book Tid | FYRSTERLING">
 <meta name="twitter:description" content="Oplev FYRSTERLINGs eksklusive smykker ved en gratis, personlig smykkeaftale i vores private showroom i Odense.">
-<meta name="twitter:image" content="https://fyrsterling.com/images/Book%20tid.PNG">
+<meta name="twitter:image" content="https://fyrsterling.com/images/Book%20tid.jpg">
 
 <!-- STRUCTURED DATA -->
 
@@ -60,7 +60,7 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://fyrsterling.com/images/Book%20tid.PNG"
+        "url": "https://fyrsterling.com/images/Book%20tid.jpg"
       },
       "breadcrumb": {
         "@id": "https://fyrsterling.com/appointments.html#breadcrumb"
@@ -100,7 +100,7 @@
       "@id": "https://fyrsterling.com/#showroom",
       "name": "FYRSTERLING Private Showroom",
       "url": "https://fyrsterling.com/appointments.html",
-      "image": "https://fyrsterling.com/images/Book%20tid.PNG",
+      "image": "https://fyrsterling.com/images/Book%20tid.jpg",
       "description": "Privat smykkeshowroom i Odense med besøg efter forudgående aftale.",
       "email": "info@fyrsterling.com",
       "parentOrganization": {
@@ -589,7 +589,7 @@
 
     <div class="image-wrap">
       <img
-        src="/images/Book%20tid.PNG"
+        src="/images/Book%20tid.jpg"
         alt="Personlig præsentation af FYRSTERLING-smykker"
       >
     </div>
@@ -657,7 +657,13 @@
 
   <footer class="site-footer">
     © FYRSTERLING — THE ART OF ETERNITY
-  </footer>
+
+  &nbsp; | &nbsp;
+  <a href="/terms-and-conditions.html">HANDELSBETINGELSER</a>
+
+  &nbsp; | &nbsp;
+  <a href="/privacy-policy.html">PRIVATLIVSPOLITIK</a>
+</footer>
 
   <!-- DROPDOWN -->
 
@@ -679,13 +685,14 @@
       );
     });
 
-    dropdown.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) {
+    dropdown.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
         setDropdownOpen(true);
       }
     });
 
-    dropdown.addEventListener("mouseleave", function () {
+    dropdown.addEventListener("pointerleave", function (event) {
+      if (event.pointerType !== "mouse") return;
       if (!dropdown.contains(document.activeElement)) {
         setDropdownOpen(false);
       }
@@ -708,8 +715,8 @@
         event.key === "Escape" &&
         dropdown.classList.contains("is-open")
       ) {
-        setDropdownOpen(false);
         toggle.focus();
+        setDropdownOpen(false);
       }
     });
   </script>

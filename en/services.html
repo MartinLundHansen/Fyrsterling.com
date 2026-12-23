@@ -11,7 +11,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/en/services.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/services.html">
@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://fyrsterling.com/en/services.html">
 <meta property="og:title" content="Fine Jewellery Services, Engraving &amp; Consultations | FYRSTERLING">
 <meta property="og:description" content="Discover private jewellery consultations in Odense, personalised engraving, jewellery care guidance and exclusive gift cards by FYRSTERLING.">
-<meta property="og:image" content="https://fyrsterling.com/images/Book%20tid.PNG">
+<meta property="og:image" content="https://fyrsterling.com/images/Book%20tid.jpg">
 <meta property="og:image:alt" content="Private jewellery consultation at FYRSTERLING">
 
 <!-- SOCIAL MEDIA -->
@@ -35,7 +35,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fine Jewellery Services, Engraving &amp; Consultations | FYRSTERLING">
 <meta name="twitter:description" content="Discover FYRSTERLING private jewellery consultations, personalised engraving, jewellery care guidance and exclusive gift cards.">
-<meta name="twitter:image" content="https://fyrsterling.com/images/Book%20tid.PNG">
+<meta name="twitter:image" content="https://fyrsterling.com/images/Book%20tid.jpg">
 
 <!-- STRUCTURED DATA -->
 
@@ -257,16 +257,12 @@
       background: #f5f6f8;
     }
 
-    .nav-dropdown:hover .dropdown-menu,
-    .nav-dropdown:focus-within .dropdown-menu,
     .nav-dropdown.is-open .dropdown-menu {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
 
-    .nav-dropdown:hover .dropdown-toggle svg,
-    .nav-dropdown:focus-within .dropdown-toggle svg,
     .nav-dropdown.is-open .dropdown-toggle svg {
       transform: rotate(180deg);
     }
@@ -585,7 +581,7 @@
         <a class="service-image"
            href="/en/services/private-consultation.html">
           <img
-            src="/images/Book%20tid.PNG"
+            src="/images/Book%20tid.jpg"
             alt="FYRSTERLING private jewellery presentation"
             loading="lazy">
         </a>
@@ -697,7 +693,10 @@
     <a href="/en/terms-and-conditions.html">
       TERMS &amp; CONDITIONS
     </a>
-  </footer>
+
+  &nbsp; | &nbsp;
+  <a href="/en/privacy-policy.html">PRIVACY POLICY</a>
+</footer>
 
   <!-- JEWELLERY DROPDOWN SCRIPT -->
 
@@ -721,18 +720,19 @@
       );
     });
 
-    dropdown.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) {
+    dropdown.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
         setDropdownOpen(true);
       }
     });
 
-    dropdown.addEventListener("mouseleave", function () {
+    dropdown.addEventListener("pointerleave", function (event) {
+      if (event.pointerType !== "mouse") return;
       setDropdownOpen(false);
     });
 
-    dropdown.addEventListener("focusin", function () {
-      setDropdownOpen(true);
+    dropdown.addEventListener("focusin", function (event) {
+      if (event.target.matches(":focus-visible")) setDropdownOpen(true);
     });
 
     dropdown.addEventListener("focusout", function (event) {
@@ -750,8 +750,8 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" &&
           dropdown.classList.contains("is-open")) {
-        setDropdownOpen(false);
         toggle.focus();
+        setDropdownOpen(false);
       }
     });
   </script>

@@ -11,7 +11,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/en/terms-and-conditions.html">
 <link rel="alternate" hreflang="en" href="https://fyrsterling.com/en/terms-and-conditions.html">
@@ -1343,6 +1343,9 @@ a {
   <a href="/en/terms-and-conditions.html">
     TERMS &amp; CONDITIONS
   </a>
+
+  &nbsp; | &nbsp;
+  <a href="/en/privacy-policy.html">PRIVACY POLICY</a>
 </footer>
 
 <style>
@@ -1457,13 +1460,14 @@ a {
     setDropdownOpen(!dropdown.classList.contains("is-open"));
   });
 
-  dropdown.addEventListener("mouseenter", function () {
-    if (window.matchMedia("(hover: hover)").matches) {
+  dropdown.addEventListener("pointerenter", function (event) {
+    if (event.pointerType === "mouse") {
       setDropdownOpen(true);
     }
   });
 
-  dropdown.addEventListener("mouseleave", function () {
+  dropdown.addEventListener("pointerleave", function (event) {
+    if (event.pointerType !== "mouse") return;
     if (!dropdown.contains(document.activeElement)) {
       setDropdownOpen(false);
     }
@@ -1486,8 +1490,8 @@ a {
       event.key === "Escape" &&
       dropdown.classList.contains("is-open")
     ) {
-      setDropdownOpen(false);
       toggle.focus();
+      setDropdownOpen(false);
     }
   });
 

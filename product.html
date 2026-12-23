@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AETERNUM | FYRSTERLING</title>
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
-  <meta name="description" content="AETERNUM jewellery by FYRSTERLING.">
+<title>AETERNUM | Eksklusive diamantsmykker | FYRSTERLING</title>
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
+<meta name="description" content="Oplev AETERNUM fra FYRSTERLING. Eksklusive smykker i 14 karat guld og sterlingsølv med laboratoriedyrkede diamanter.">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="FYRSTERLING">
+<meta property="og:title" content="AETERNUM | Eksklusive diamantsmykker | FYRSTERLING">
+<meta property="og:description" content="Oplev AETERNUM fra FYRSTERLING. Eksklusive smykker i 14 karat guld og sterlingsølv med laboratoriedyrkede diamanter.">
+<meta property="og:url" content="https://fyrsterling.com/product.html">
+<meta property="og:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
 <link id="canonicalLink" rel="canonical" href="https://fyrsterling.com/product.html">
 <link id="alternateDa" rel="alternate" hreflang="da" href="https://fyrsterling.com/product.html">
 <link id="alternateEn" rel="alternate" hreflang="en" href="https://fyrsterling.com/en/product.html">
@@ -152,16 +160,12 @@ button, input { font: inherit; }
   background: #f5f6f8;
 }
 
-.nav-dropdown:hover .dropdown-menu,
-.nav-dropdown:focus-within .dropdown-menu,
 .nav-dropdown.is-open .dropdown-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.nav-dropdown:hover .dropdown-toggle svg,
-.nav-dropdown:focus-within .dropdown-toggle svg,
 .nav-dropdown.is-open .dropdown-toggle svg {
   transform: rotate(180deg);
 }
@@ -882,7 +886,15 @@ button, input { font: inherit; }
              name="city" id="fieldCity"
              autocomplete="address-level2" required>
 
+      <!-- Spamfilter: skjult felt, som kun robotter udfylder -->
+      <input type="text" name="_gotcha" tabindex="-1"
+             autocomplete="off" aria-hidden="true" style="display:none">
+
       <p class="form-note" id="formDisclaimer"></p>
+      <p class="form-note">
+        <span id="privacyText"></span>
+        <a id="privacyLink" target="_blank" rel="noopener"></a>.
+      </p>
 
       <button type="submit" class="submit-button"
               id="submitButton"></button>
@@ -890,6 +902,22 @@ button, input { font: inherit; }
 
   </section>
 </main>
+
+<!-- FOOTER -->
+
+<style>
+.site-footer { background:#FFFFFF; border-top:1px solid #e8e8e8; text-align:center; padding:28px 20px; font-family:"Barlow",Arial,sans-serif; font-size:11px; letter-spacing:.7px; line-height:2; color:#142a46; }
+.site-footer a { color:inherit; text-decoration:none; }
+.site-footer a:hover { text-decoration:underline; }
+</style>
+<footer class="site-footer">
+  FYRSTERLING &nbsp; | &nbsp;
+  <a href="mailto:info@fyrsterling.com">INFO@FYRSTERLING.COM</a>
+  &nbsp; | &nbsp;
+  <a href="/terms-and-conditions.html">HANDELSBETINGELSER</a>
+  &nbsp; | &nbsp;
+  <a href="/privacy-policy.html">PRIVATLIVSPOLITIK</a>
+</footer>
 
 <!-- RING SIZE GUIDE -->
 
@@ -1069,6 +1097,8 @@ const translations = {
       "med et tilbud, betalingsoplysninger og " +
       "yderligere information. Købet bekræftes " +
       "først, når du accepterer tilbuddet.",
+    privacyText: "Læs, hvordan vi behandler dine oplysninger, i vores",
+    privacyLink: "privatlivspolitik",
     submit: "SEND ANMODNING",
     sending: "SENDER...",
     error: "Din anmodning kunne ikke sendes. Prøv igen.",
@@ -1230,6 +1260,8 @@ const translations = {
       "payment details and further information. " +
       "Your purchase will only be confirmed once " +
       "you have accepted the offer.",
+    privacyText: "Read how we handle your information in our",
+    privacyLink: "Privacy Policy",
     submit: "SEND REQUEST",
     sending: "SENDING...",
     error:
@@ -1411,18 +1443,19 @@ dropdownToggle.addEventListener("click", () => {
   setDropdownOpen(!dropdown.classList.contains("is-open"));
 });
 
-dropdown.addEventListener("mouseenter", () => {
-  if (matchMedia("(hover: hover)").matches) {
+dropdown.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") {
     setDropdownOpen(true);
   }
 });
 
-dropdown.addEventListener("mouseleave", () => {
+dropdown.addEventListener("pointerleave", event => {
+  if (event.pointerType !== "mouse") return;
   setDropdownOpen(false);
 });
 
-dropdown.addEventListener("focusin", () => {
-  setDropdownOpen(true);
+dropdown.addEventListener("focusin", event => {
+  if (event.target.matches(":focus-visible")) setDropdownOpen(true);
 });
 
 dropdown.addEventListener("focusout", event => {
@@ -1438,7 +1471,7 @@ document.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
+  if (event.key === "Escape" && dropdown.classList.contains("is-open")) {
     setDropdownOpen(false);
     dropdownToggle.blur();
   }
@@ -1461,7 +1494,9 @@ setText("metalName", t.metalNames[metal]);
 
 setText(
   "productPrice",
-  prices[type][metal].toLocaleString("da-DK") + " DKK"
+  isEnglish
+    ? "DKK " + prices[type][metal].toLocaleString("en-GB")
+    : prices[type][metal].toLocaleString("da-DK") + " DKK"
 );
 
 setText("productDescription", t.descriptions[type]);
@@ -2032,6 +2067,9 @@ setText("purchaseButton", t.purchase);
 setText("formHeading", t.formHeading);
 setText("formIntro", t.formIntro);
 setText("formDisclaimer", t.disclaimer);
+setText("privacyText", t.privacyText);
+setText("privacyLink", t.privacyLink);
+$("privacyLink").href = localPath("/privacy-policy.html");
 setText("submitButton", t.submit);
 
 const formFields = [
@@ -2249,18 +2287,18 @@ $("purchaseForm").addEventListener("submit", async event => {
 
   const galleryFiles = {
     "Yellow Gold": {
-      wreath: "Krans på guld smykke.PNG",
-      logo: "Logo på guld smykke.PNG"
+      wreath: "Krans på guld smykke.jpg",
+      logo: "Logo på guld smykke.jpg"
     },
 
     "Rose Gold": {
-      wreath: "Krans på rose gold smykke.PNG",
-      logo: "Logo på rose gold smykke.PNG"
+      wreath: "Krans på rose gold smykke.jpg",
+      logo: "Logo på rose gold smykke.jpg"
     },
 
     "Silver": {
-      wreath: "Krans på sølv smykke.PNG",
-      logo: "Logo på sølv smykke.PNG"
+      wreath: "Krans på sølv smykke.jpg",
+      logo: "Logo på sølv smykke.jpg"
     }
   };
 
@@ -2304,7 +2342,7 @@ $("purchaseForm").addEventListener("submit", async event => {
         encodeURIComponent("Guld halskæde bagfra.jpg"),
       alt: english
         ? "AETERNUM necklace viewed from behind"
-        : "AETERNUM halskæde set bagfra"
+        : "AETERNUM-halskæde set bagfra"
     });
   }
 

@@ -11,7 +11,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/en/collection.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/collection.html">
@@ -313,16 +313,12 @@ a {
   background: #f5f6f8;
 }
 
-.nav-dropdown:hover .dropdown-menu,
-.nav-dropdown:focus-within .dropdown-menu,
 .nav-dropdown.is-open .dropdown-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.nav-dropdown:hover .dropdown-toggle svg,
-.nav-dropdown:focus-within .dropdown-toggle svg,
 .nav-dropdown.is-open .dropdown-toggle svg {
   transform: rotate(180deg);
 }
@@ -637,6 +633,22 @@ a {
   <div class="products" id="products"></div>
 </main>
 
+<!-- FOOTER -->
+
+<style>
+.site-footer { background:#FFFFFF; border-top:1px solid #e8e8e8; text-align:center; padding:28px 20px; font-family:"Barlow",Arial,sans-serif; font-size:11px; letter-spacing:.7px; line-height:2; color:#142a46; }
+.site-footer a { color:inherit; text-decoration:none; }
+.site-footer a:hover { text-decoration:underline; }
+</style>
+<footer class="site-footer">
+  FYRSTERLING &nbsp; | &nbsp;
+  <a href="mailto:info@fyrsterling.com">INFO@FYRSTERLING.COM</a>
+  &nbsp; | &nbsp;
+  <a href="/en/terms-and-conditions.html">TERMS &amp; CONDITIONS</a>
+  &nbsp; | &nbsp;
+  <a href="/en/privacy-policy.html">PRIVACY POLICY</a>
+</footer>
+
 <script>
 "use strict";
 
@@ -795,7 +807,7 @@ function renderProducts() {
 
           <h2>AETERNUM ${displayTypes[name]}</h2>
           <p>${displayMetals[metal]}</p>
-          <p>${prices[name][metal].toLocaleString("da-DK")} DKK</p>
+          <p>DKK ${prices[name][metal].toLocaleString("en-GB")}</p>
         </article>
       `;
     }).join("");
@@ -830,18 +842,19 @@ toggle.addEventListener("click", () => {
   );
 });
 
-dropdown.addEventListener("mouseenter", () => {
-  if (window.matchMedia("(hover: hover)").matches) {
+dropdown.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") {
     setDropdownOpen(true);
   }
 });
 
-dropdown.addEventListener("mouseleave", () => {
+dropdown.addEventListener("pointerleave", event => {
+  if (event.pointerType !== "mouse") return;
   setDropdownOpen(false);
 });
 
-dropdown.addEventListener("focusin", () => {
-  setDropdownOpen(true);
+dropdown.addEventListener("focusin", event => {
+  if (event.target.matches(":focus-visible")) setDropdownOpen(true);
 });
 
 dropdown.addEventListener("focusout", event => {
@@ -857,9 +870,9 @@ document.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    setDropdownOpen(false);
+  if (event.key === "Escape" && dropdown.classList.contains("is-open")) {
     toggle.focus();
+    setDropdownOpen(false);
   }
 });
 

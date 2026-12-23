@@ -11,7 +11,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/collection.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/collection.html">
@@ -28,13 +28,13 @@
 <meta property="og:title" content="AETERNUM | Eksklusive diamantsmykker | FYRSTERLING">
 <meta property="og:description" content="Oplev AETERNUM-kollektionens ringe, armbånd, halskæder og øreringe i 14 karat guld, rosaguld og sterlingsølv med laboratoriedyrkede diamanter.">
 <meta property="og:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
-<meta property="og:image:alt" content="AETERNUM smykkekollektion fra FYRSTERLING">
+<meta property="og:image:alt" content="AETERNUM-smykkekollektion fra FYRSTERLING">
 
 <!-- SOCIAL MEDIA -->
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AETERNUM | Eksklusive diamantsmykker | FYRSTERLING">
-<meta name="twitter:description" content="Udforsk den eksklusive AETERNUM smykkekollektion fra FYRSTERLING.">
+<meta name="twitter:description" content="Udforsk den eksklusive AETERNUM-smykkekollektion fra FYRSTERLING.">
 <meta name="twitter:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
 
 <!-- STRUCTURED DATA -->
@@ -87,7 +87,7 @@
     {
       "@type": "ItemList",
       "@id": "https://fyrsterling.com/collection.html#products",
-      "name": "AETERNUM smykkekollektion",
+      "name": "AETERNUM-smykkekollektion",
       "numberOfItems": 12,
       "itemListElement": [
         {
@@ -308,16 +308,12 @@ a {
   background: #f5f6f8;
 }
 
-.nav-dropdown:hover .dropdown-menu,
-.nav-dropdown:focus-within .dropdown-menu,
 .nav-dropdown.is-open .dropdown-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.nav-dropdown:hover .dropdown-toggle svg,
-.nav-dropdown:focus-within .dropdown-toggle svg,
 .nav-dropdown.is-open .dropdown-toggle svg {
   transform: rotate(180deg);
 }
@@ -616,6 +612,22 @@ a {
   <div class="products" id="products"></div>
 </main>
 
+<!-- FOOTER -->
+
+<style>
+.site-footer { background:#FFFFFF; border-top:1px solid #e8e8e8; text-align:center; padding:28px 20px; font-family:"Barlow",Arial,sans-serif; font-size:11px; letter-spacing:.7px; line-height:2; color:#142a46; }
+.site-footer a { color:inherit; text-decoration:none; }
+.site-footer a:hover { text-decoration:underline; }
+</style>
+<footer class="site-footer">
+  FYRSTERLING &nbsp; | &nbsp;
+  <a href="mailto:info@fyrsterling.com">INFO@FYRSTERLING.COM</a>
+  &nbsp; | &nbsp;
+  <a href="/terms-and-conditions.html">HANDELSBETINGELSER</a>
+  &nbsp; | &nbsp;
+  <a href="/privacy-policy.html">PRIVATLIVSPOLITIK</a>
+</footer>
+
 <script>
 "use strict";
 
@@ -797,18 +809,19 @@ toggle.addEventListener("click", () => {
   );
 });
 
-dropdown.addEventListener("mouseenter", () => {
-  if (window.matchMedia("(hover: hover)").matches) {
+dropdown.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") {
     setDropdownOpen(true);
   }
 });
 
-dropdown.addEventListener("mouseleave", () => {
+dropdown.addEventListener("pointerleave", event => {
+  if (event.pointerType !== "mouse") return;
   setDropdownOpen(false);
 });
 
-dropdown.addEventListener("focusin", () => {
-  setDropdownOpen(true);
+dropdown.addEventListener("focusin", event => {
+  if (event.target.matches(":focus-visible")) setDropdownOpen(true);
 });
 
 dropdown.addEventListener("focusout", event => {
@@ -824,9 +837,9 @@ document.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    setDropdownOpen(false);
+  if (event.key === "Escape" && dropdown.classList.contains("is-open")) {
     toggle.focus();
+    setDropdownOpen(false);
   }
 });
 

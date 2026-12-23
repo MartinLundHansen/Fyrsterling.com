@@ -13,7 +13,7 @@
 
 <meta name="theme-color" content="#050505">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/">
@@ -30,7 +30,7 @@
 <meta property="og:title" content="FYRSTERLING | Eksklusive smykker med diamanter">
 <meta property="og:description" content="Oplev AETERNUM-kollektionen. Eksklusive smykker i 14 karat guld, rosaguld og sterlingsølv med laboratoriedyrkede diamanter.">
 <meta property="og:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
-<meta property="og:image:alt" content="AETERNUM smykker fra FYRSTERLING">
+<meta property="og:image:alt" content="AETERNUM-smykker fra FYRSTERLING">
 
 <!-- SOCIAL MEDIA -->
 
@@ -244,16 +244,12 @@ body {
   border-bottom:0;
 }
 
-.nav-dropdown:hover .dropdown-menu,
-.nav-dropdown:focus-within .dropdown-menu,
 .nav-dropdown.is-open .dropdown-menu {
   opacity:1;
   visibility:visible;
   pointer-events:auto;
 }
 
-.nav-dropdown:hover .dropdown-toggle svg,
-.nav-dropdown:focus-within .dropdown-toggle svg,
 .nav-dropdown.is-open .dropdown-toggle svg {
   transform:rotate(180deg);
 }
@@ -837,7 +833,7 @@ body {
       >
         <span class="editorial-image-wrap">
           <img
-            src="/images/S%C3%B8lv%20%C3%B8reringe%20i%20box.PNG"
+            src="/images/S%C3%B8lv%20%C3%B8reringe%20i%20box.jpg"
             alt="AETERNUM-øreringe i FYRSTERLING-smykkeæske"
             class="editorial-image"
             loading="lazy"
@@ -856,7 +852,7 @@ body {
 
   <section
     class="jewellery-slider"
-    aria-label="AETERNUM smykkekollektion"
+    aria-label="AETERNUM-smykkekollektion"
   >
     <div class="slider-container">
 
@@ -894,8 +890,8 @@ body {
   <section id="collection" class="collection-section">
 
     <img
-      src="/images/Aeternum.PNG"
-      alt="AETERNUM smykkekollektion fra FYRSTERLING"
+      src="/images/Aeternum.jpg"
+      alt="AETERNUM-smykkekollektion fra FYRSTERLING"
       class="collection-image"
       loading="lazy"
     >
@@ -921,6 +917,10 @@ body {
           +45 28 34 52 88
         </a>
 
+        <a href="/terms-and-conditions.html">HANDELSBETINGELSER</a>
+
+        <a href="/privacy-policy.html">PRIVATLIVSPOLITIK</a>
+
       </div>
     </div>
 
@@ -945,18 +945,19 @@ toggle.addEventListener("click",() => {
   setDropdownOpen(!dropdown.classList.contains("is-open"));
 });
 
-dropdown.addEventListener("mouseenter",() => {
-  if (window.matchMedia("(hover: hover)").matches) {
+dropdown.addEventListener("pointerenter",event => {
+  if (event.pointerType === "mouse") {
     setDropdownOpen(true);
   }
 });
 
-dropdown.addEventListener("mouseleave",() => {
+dropdown.addEventListener("pointerleave",event => {
+  if (event.pointerType !== "mouse") return;
   setDropdownOpen(false);
 });
 
-dropdown.addEventListener("focusin",() => {
-  setDropdownOpen(true);
+dropdown.addEventListener("focusin",event => {
+  if (event.target.matches(":focus-visible")) setDropdownOpen(true);
 });
 
 dropdown.addEventListener("focusout",event => {
@@ -972,9 +973,9 @@ document.addEventListener("click",event => {
 });
 
 document.addEventListener("keydown",event => {
-  if (event.key === "Escape") {
-    setDropdownOpen(false);
+  if (event.key === "Escape" && dropdown.classList.contains("is-open")) {
     toggle.focus();
+    setDropdownOpen(false);
   }
 });
 

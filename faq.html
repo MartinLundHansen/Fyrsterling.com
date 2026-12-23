@@ -10,7 +10,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/faq.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/faq.html">
@@ -27,7 +27,7 @@
 <meta property="og:title" content="FAQ | Smykker, Diamanter &amp; Smykkepleje | FYRSTERLING">
 <meta property="og:description" content="Find svar på ofte stillede spørgsmål om FYRSTERLINGs smykker, diamanter, materialer, personlig gravering, smykkepleje og private showroomaftaler.">
 <meta property="og:image" content="https://fyrsterling.com/images/Generelt%20aeternum%20billede.jpg">
-<meta property="og:image:alt" content="AETERNUM smykkekollektion fra FYRSTERLING">
+<meta property="og:image:alt" content="AETERNUM-smykkekollektion fra FYRSTERLING">
 
 <!-- SOCIAL MEDIA -->
 
@@ -1033,6 +1033,9 @@ a {
   <a href="/terms-and-conditions.html">
     HANDELSBETINGELSER
   </a>
+
+  &nbsp; | &nbsp;
+  <a href="/privacy-policy.html">PRIVATLIVSPOLITIK</a>
 </footer>
 
 <!-- DROPDOWN -->
@@ -1055,13 +1058,14 @@ a {
     );
   });
 
-  dropdown.addEventListener("mouseenter", function () {
-    if (window.matchMedia("(hover: hover)").matches) {
+  dropdown.addEventListener("pointerenter", function (event) {
+    if (event.pointerType === "mouse") {
       setDropdownOpen(true);
     }
   });
 
-  dropdown.addEventListener("mouseleave", function () {
+  dropdown.addEventListener("pointerleave", function (event) {
+    if (event.pointerType !== "mouse") return;
     if (!dropdown.contains(document.activeElement)) {
       setDropdownOpen(false);
     }
@@ -1084,8 +1088,8 @@ a {
       event.key === "Escape" &&
       dropdown.classList.contains("is-open")
     ) {
-      setDropdownOpen(false);
       toggle.focus();
+      setDropdownOpen(false);
     }
   });
 </script>

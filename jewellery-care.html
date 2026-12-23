@@ -6,11 +6,11 @@
 
 <title>Smykkepleje | Pleje af Guld, Sølv &amp; Diamanter | FYRSTERLING</title>
 
-<meta name="description" content="Lær at pleje, rengøre og opbevare dine smykker i 14 karat guld, rhodineret sterlingsølv og med laboratoriedyrkede diamanter. Oplev FYRSTERLINGs smykkeplejeguide.">
+<meta name="description" content="Lær at pleje, rengøre og opbevare dine smykker i 14 karat guld, rhodiumbelagt sterlingsølv og med laboratoriedyrkede diamanter. Oplev FYRSTERLINGs smykkeplejeguide.">
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/jewellery-care.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/jewellery-care.html">
@@ -47,7 +47,7 @@
       "@id": "https://fyrsterling.com/jewellery-care.html#webpage",
       "url": "https://fyrsterling.com/jewellery-care.html",
       "name": "Smykkepleje | Pleje af Guld, Sølv & Diamanter | FYRSTERLING",
-      "description": "FYRSTERLINGs vejledning til daglig smykkepleje, nænsom rengøring og korrekt opbevaring af smykker i 14 karat guld, rhodineret sterlingsølv og med laboratoriedyrkede diamanter.",
+      "description": "FYRSTERLINGs vejledning til daglig smykkepleje, nænsom rengøring og korrekt opbevaring af smykker i 14 karat guld, rhodiumbelagt sterlingsølv og med laboratoriedyrkede diamanter.",
       "inLanguage": "da",
       "isPartOf": {
         "@id": "https://fyrsterling.com/#website"
@@ -107,7 +107,7 @@
         },
         {
           "@type": "Thing",
-          "name": "Rhodineret 925 sterlingsølv"
+          "name": "Rhodiumbelagt 925 sterlingsølv"
         },
         {
           "@type": "Thing",
@@ -690,7 +690,7 @@ a {
       Uanset om dit smykke
       er fremstillet i
       massivt 14 karat guld,
-      rhodineret 925 sterlingsølv
+      rhodiumbelagt 925 sterlingsølv
       eller prydet med
       laboratoriedyrkede diamanter,
       har det glæde af
@@ -1041,13 +1041,14 @@ a {
     setDropdownOpen(!dropdown.classList.contains("is-open"));
   });
 
-  dropdown.addEventListener("mouseenter", function () {
-    if (window.matchMedia("(hover: hover)").matches) {
+  dropdown.addEventListener("pointerenter", function (event) {
+    if (event.pointerType === "mouse") {
       setDropdownOpen(true);
     }
   });
 
-  dropdown.addEventListener("mouseleave", function () {
+  dropdown.addEventListener("pointerleave", function (event) {
+    if (event.pointerType !== "mouse") return;
     if (!dropdown.contains(document.activeElement)) {
       setDropdownOpen(false);
     }
@@ -1070,8 +1071,8 @@ a {
       event.key === "Escape" &&
       dropdown.classList.contains("is-open")
     ) {
-      setDropdownOpen(false);
       toggle.focus();
+      setDropdownOpen(false);
     }
   });
 

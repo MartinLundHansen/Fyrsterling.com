@@ -10,7 +10,7 @@
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=5">
 
 <link rel="canonical" href="https://fyrsterling.com/en/contact.html">
 <link rel="alternate" hreflang="da" href="https://fyrsterling.com/contact.html">
@@ -26,7 +26,7 @@
 <meta property="og:url" content="https://fyrsterling.com/en/contact.html">
 <meta property="og:title" content="Contact FYRSTERLING | Fine Jewellery &amp; Showroom in Odense">
 <meta property="og:description" content="Contact FYRSTERLING for personal assistance with fine jewellery, purchases, services and private showroom appointments in Odense, Denmark.">
-<meta property="og:image" content="https://fyrsterling.com/images/Flyvende%20boks.PNG">
+<meta property="og:image" content="https://fyrsterling.com/images/Flyvende%20boks.jpg">
 <meta property="og:image:alt" content="FYRSTERLING navy jewellery presentation box">
 
 <!-- SOCIAL MEDIA -->
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact FYRSTERLING | Fine Jewellery &amp; Showroom in Odense">
 <meta name="twitter:description" content="Contact FYRSTERLING for personal jewellery assistance, purchase enquiries or a private showroom appointment in Odense, Denmark.">
-<meta name="twitter:image" content="https://fyrsterling.com/images/Flyvende%20boks.PNG">
+<meta name="twitter:image" content="https://fyrsterling.com/images/Flyvende%20boks.jpg">
 
 <!-- STRUCTURED DATA -->
 
@@ -63,7 +63,7 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://fyrsterling.com/images/Flyvende%20boks.PNG"
+        "url": "https://fyrsterling.com/images/Flyvende%20boks.jpg"
       },
       "breadcrumb": {
         "@id": "https://fyrsterling.com/en/contact.html#breadcrumb"
@@ -123,7 +123,7 @@
       "name": "FYRSTERLING Private Showroom",
       "url": "https://fyrsterling.com/appointments.html",
       "description": "Private fine jewellery showroom in Odense, Denmark. Visits are available by confirmed appointment only.",
-      "image": "https://fyrsterling.com/images/Book%20tid.PNG",
+      "image": "https://fyrsterling.com/images/Book%20tid.jpg",
       "email": "info@fyrsterling.com",
       "telephone": "+4528345288",
       "parentOrganization": {
@@ -778,7 +778,7 @@ a {
 
     <div class="contact-image">
       <img
-        src="/images/Flyvende%20boks.PNG"
+        src="/images/Flyvende%20boks.jpg"
         alt="FYRSTERLING navy jewellery presentation box"
         loading="eager"
       >
@@ -874,6 +874,9 @@ a {
   <a href="/en/terms-and-conditions.html">
     TERMS &amp; CONDITIONS
   </a>
+
+  &nbsp; | &nbsp;
+  <a href="/en/privacy-policy.html">PRIVACY POLICY</a>
 </footer>
 
 <!-- DROPDOWN -->
@@ -896,13 +899,14 @@ a {
     );
   });
 
-  dropdown.addEventListener("mouseenter", function () {
-    if (window.matchMedia("(hover: hover)").matches) {
+  dropdown.addEventListener("pointerenter", function (event) {
+    if (event.pointerType === "mouse") {
       setDropdownOpen(true);
     }
   });
 
-  dropdown.addEventListener("mouseleave", function () {
+  dropdown.addEventListener("pointerleave", function (event) {
+    if (event.pointerType !== "mouse") return;
     if (!dropdown.contains(document.activeElement)) {
       setDropdownOpen(false);
     }
@@ -925,8 +929,8 @@ a {
       event.key === "Escape" &&
       dropdown.classList.contains("is-open")
     ) {
-      setDropdownOpen(false);
       toggle.focus();
+      setDropdownOpen(false);
     }
   });
 </script>
