@@ -891,6 +891,7 @@ button, input { font: inherit; }
              autocomplete="off" aria-hidden="true" style="display:none">
 
       <p class="form-note" id="formDisclaimer"></p>
+      <p class="form-note" id="paymentText"></p>
       <p class="form-note">
         <span id="privacyText"></span>
         <a id="privacyLink" target="_blank" rel="noopener"></a>.
@@ -1097,6 +1098,7 @@ const translations = {
       "med et tilbud, betalingsoplysninger og " +
       "yderligere information. Købet bekræftes " +
       "først, når du accepterer tilbuddet.",
+    paymentText: "Betaling sker ved bankoverførsel, når du har accepteret vores tilbud.",
     privacyText: "Læs, hvordan vi behandler dine oplysninger, i vores",
     privacyLink: "privatlivspolitik",
     submit: "SEND ANMODNING",
@@ -1260,6 +1262,7 @@ const translations = {
       "payment details and further information. " +
       "Your purchase will only be confirmed once " +
       "you have accepted the offer.",
+    paymentText: "Payment is made by bank transfer once you have accepted our offer.",
     privacyText: "Read how we handle your information in our",
     privacyLink: "Privacy Policy",
     submit: "SEND REQUEST",
@@ -2067,6 +2070,7 @@ setText("purchaseButton", t.purchase);
 setText("formHeading", t.formHeading);
 setText("formIntro", t.formIntro);
 setText("formDisclaimer", t.disclaimer);
+setText("paymentText", t.paymentText);
 setText("privacyText", t.privacyText);
 setText("privacyLink", t.privacyLink);
 $("privacyLink").href = localPath("/privacy-policy.html");
