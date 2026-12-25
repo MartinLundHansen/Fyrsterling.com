@@ -499,6 +499,50 @@ button, input { font: inherit; }
   line-height: 1.8;
 }
 
+.form-choice {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px 0 0;
+  padding: 18px 0 6px;
+}
+
+.form-choice legend {
+  padding: 0;
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  font-family: Barlow, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.form-choice legend + * {
+  clear: both;
+}
+
+.choice-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  font-family: Barlow, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.choice-row[hidden] {
+  display: none;
+}
+
+.choice-row input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--navy);
+}
+
 .submit-button:disabled {
   opacity: .6;
   cursor: wait;
@@ -859,8 +903,46 @@ button, input { font: inherit; }
       <input type="hidden" name="necklace_length"
              id="requestedNecklaceLength" disabled>
 
+      <input type="hidden" name="price" id="requestedPrice">
+      <input type="hidden" name="delivery" id="requestedDelivery">
+      <input type="hidden" name="engraving" id="requestedEngraving">
+      <input type="hidden" name="language" id="requestedLanguage">
+
       <p class="form-heading" id="formHeading"></p>
       <p class="form-note" id="formIntro"></p>
+
+      <!-- GRAVERING -->
+      <fieldset class="form-choice">
+        <legend id="engravingHeading"></legend>
+        <label class="choice-row">
+          <input type="checkbox" id="engravingCheck">
+          <span id="engravingLabel"></span>
+        </label>
+        <div id="engravingBox" hidden>
+          <input class="form-field" type="text" id="engravingText"
+                 name="engraving_text" maxlength="60" disabled>
+          <p class="form-note" id="engravingNote"></p>
+        </div>
+      </fieldset>
+
+      <!-- LEVERING -->
+      <fieldset class="form-choice">
+        <legend id="shippingHeading"></legend>
+        <label class="choice-row">
+          <input type="radio" name="shippingChoice" value="pickup" required>
+          <span id="pickupLabel"></span>
+        </label>
+        <label class="choice-row" id="standardRow">
+          <input type="radio" name="shippingChoice" value="standard" required>
+          <span id="standardLabel"></span>
+        </label>
+        <label class="choice-row">
+          <input type="radio" name="shippingChoice" value="value" required>
+          <span id="insuredLabel"></span>
+        </label>
+        <p class="form-note" id="shippingNote"></p>
+      </fieldset>
+
 
       <input class="form-field" type="text"
              name="name" id="fieldName"
@@ -1098,6 +1180,20 @@ const translations = {
       "med et tilbud, betalingsoplysninger og " +
       "yderligere information. Købet bekræftes " +
       "først, når du accepterer tilbuddet.",
+    engravingHeading: "GRAVERING",
+    engravingLabel: "Jeg ønsker personlig gravering (pris på forespørgsel)",
+    engravingText: "Ønsket tekst",
+    engravingNote:
+      "Vi vurderer, om teksten kan graveres på smykket, " +
+      "og oplyser prisen i dit tilbud. Du kan altid sige nej, " +
+      "før købet er bindende. Der er normalt ikke " +
+      "fortrydelsesret på smykker med personlig gravering.",
+    shippingHeading: "LEVERING",
+    pickup: "Afhentning i showroomet i Odense: gratis",
+    standard: "Almindelig forsendelse med PostNord: 60 kr.",
+    insured: "Værdiforsendelse med PostNord: 220 kr.",
+    shippingNote: "Priserne gælder levering i Danmark. Skal smykket sendes til et andet land, oplyser vi prisen i tilbuddet.",
+    shippingNoteHigh: "Smykker med en værdi over 4.800 kr. sendes altid som værdiforsendelse. ",
     paymentText: "Betaling sker ved bankoverførsel, når du har accepteret vores tilbud.",
     privacyText: "Læs, hvordan vi behandler dine oplysninger, i vores",
     privacyLink: "privatlivspolitik",
@@ -1262,6 +1358,20 @@ const translations = {
       "payment details and further information. " +
       "Your purchase will only be confirmed once " +
       "you have accepted the offer.",
+    engravingHeading: "ENGRAVING",
+    engravingLabel: "I would like a personal engraving (price on request)",
+    engravingText: "Requested text",
+    engravingNote:
+      "We will assess whether the text can be engraved on the piece " +
+      "and state the price in your offer. You can always decline " +
+      "before the purchase becomes binding. The right of withdrawal " +
+      "does not normally apply to personally engraved jewellery.",
+    shippingHeading: "DELIVERY",
+    pickup: "Collection at our showroom in Odense: free",
+    standard: "Standard delivery with PostNord: DKK 60",
+    insured: "Declared-value delivery with PostNord: DKK 220",
+    shippingNote: "Prices apply to delivery within Denmark. For delivery to another country, we will state the price in your offer.",
+    shippingNoteHigh: "Jewellery worth more than DKK 4,800 is always sent by declared-value delivery. ",
     paymentText: "Payment is made by bank transfer once you have accepted our offer.",
     privacyText: "Read how we handle your information in our",
     privacyLink: "Privacy Policy",
@@ -2090,6 +2200,65 @@ formFields.forEach(([id, label]) => {
   $(id).setAttribute("aria-label", label);
 });
 
+/* ENGRAVING & DELIVERY */
+
+const POSTNORD_LIMIT = 4800;
+const productPrice = prices[type][metal];
+const requiresValueDelivery = productPrice > POSTNORD_LIMIT;
+
+setText("engravingHeading", t.engravingHeading);
+setText("engravingLabel", t.engravingLabel);
+setText("engravingNote", t.engravingNote);
+setText("shippingHeading", t.shippingHeading);
+setText("pickupLabel", t.pickup);
+setText("standardLabel", t.standard);
+setText("insuredLabel", t.insured);
+setText(
+  "shippingNote",
+  (requiresValueDelivery ? t.shippingNoteHigh : "") + t.shippingNote
+);
+$("engravingText").placeholder = t.engravingText;
+$("engravingText").setAttribute("aria-label", t.engravingText);
+
+if (requiresValueDelivery) {
+  $("standardRow").hidden = true;
+  $("standardRow").querySelector("input").disabled = true;
+}
+
+$("engravingCheck").addEventListener("change", event => {
+  const wanted = event.target.checked;
+  $("engravingBox").hidden = !wanted;
+  $("engravingText").disabled = !wanted;
+  $("engravingText").required = wanted;
+});
+
+document.querySelectorAll('input[name="shippingChoice"]').forEach(input => {
+  input.addEventListener("change", () => {
+    const pickup = input.value === "pickup";
+    ["fieldAddress", "fieldPostcode", "fieldCity"].forEach(id => {
+      $(id).hidden = pickup;
+      $(id).disabled = pickup;
+    });
+  });
+});
+
+/* Faste danske værdier, så anmodningen kan læses af ordreværktøjet */
+function fillOrderDetails() {
+  const choice = document.querySelector(
+    'input[name="shippingChoice"]:checked'
+  ).value;
+
+  $("requestedPrice").value = productPrice + " DKK";
+  $("requestedDelivery").value = {
+    pickup: "Afhentning i showroom (0 DKK)",
+    standard: "Almindelig forsendelse (60 DKK)",
+    value: "Værdiforsendelse (220 DKK)"
+  }[choice];
+  $("requestedEngraving").value =
+    $("engravingCheck").checked ? "Ja, pris på forespørgsel" : "Nej";
+  $("requestedLanguage").value = isEnglish ? "Engelsk" : "Dansk";
+}
+
 /* VALIDATION */
 
 function validateProductSelection() {
@@ -2157,6 +2326,10 @@ $("purchaseForm").addEventListener("submit", async event => {
   ringInput.value = isRing ? "EU " + selectedRingSize : "";
   braceletInput.value = getBraceletSize();
   necklaceInput.value = getNecklaceLength();
+  fillOrderDetails();
+
+  const formData = new FormData($("purchaseForm"));
+  formData.delete("shippingChoice");
 
   const submitButton = $("submitButton");
   submitButton.disabled = true;
@@ -2167,7 +2340,7 @@ $("purchaseForm").addEventListener("submit", async event => {
       $("purchaseForm").action,
       {
         method: "POST",
-        body: new FormData($("purchaseForm")),
+        body: formData,
         headers: { Accept: "application/json" }
       }
     );
