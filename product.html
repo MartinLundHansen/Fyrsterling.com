@@ -932,13 +932,9 @@ button, input { font: inherit; }
           <input type="radio" name="shippingChoice" value="pickup" required>
           <span id="pickupLabel"></span>
         </label>
-        <label class="choice-row" id="standardRow">
-          <input type="radio" name="shippingChoice" value="standard" required>
-          <span id="standardLabel"></span>
-        </label>
         <label class="choice-row">
-          <input type="radio" name="shippingChoice" value="value" required>
-          <span id="insuredLabel"></span>
+          <input type="radio" name="shippingChoice" value="deliver" required>
+          <span id="deliverLabel"></span>
         </label>
         <p class="form-note" id="shippingNote"></p>
       </fieldset>
@@ -1190,10 +1186,10 @@ const translations = {
       "fortrydelsesret på smykker med personlig gravering.",
     shippingHeading: "LEVERING",
     pickup: "Afhentning i showroomet i Odense: gratis",
-    standard: "Almindelig forsendelse med PostNord: 60 kr.",
-    insured: "Værdiforsendelse med PostNord: 220 kr.",
-    shippingNote: "Priserne gælder levering i Danmark. Skal smykket sendes til et andet land, oplyser vi prisen i tilbuddet.",
-    shippingNoteHigh: "Smykker med en værdi over 4.800 kr. sendes altid som værdiforsendelse. ",
+    deliver: "Levering med PostNord: ",
+    shippingNote: "Vi har ansvaret for dit smykke, indtil du har modtaget det. Prisen gælder levering i Danmark. Skal smykket sendes til et andet land, oplyser vi prisen i tilbuddet.",
+    shippingNoteValue: "Prisen dækker værdiforsendelse, som PostNord kræver til smykker over 4.800 kr. ",
+    shippingNoteEngraved: "Koster smykket over 4.800 kr. i alt med gravering, sendes det som værdiforsendelse for 220 kr. ",
     paymentText: "Betaling sker ved bankoverførsel, når du har accepteret vores tilbud.",
     privacyText: "Læs, hvordan vi behandler dine oplysninger, i vores",
     privacyLink: "privatlivspolitik",
@@ -1368,10 +1364,10 @@ const translations = {
       "does not normally apply to personally engraved jewellery.",
     shippingHeading: "DELIVERY",
     pickup: "Collection at our showroom in Odense: free",
-    standard: "Standard delivery with PostNord: DKK 60",
-    insured: "Declared-value delivery with PostNord: DKK 220",
-    shippingNote: "Prices apply to delivery within Denmark. For delivery to another country, we will state the price in your offer.",
-    shippingNoteHigh: "Jewellery worth more than DKK 4,800 is always sent by declared-value delivery. ",
+    deliver: "Delivery with PostNord: ",
+    shippingNote: "We are responsible for your jewellery until you have received it. The price applies to delivery within Denmark. For delivery to another country, we will state the price in your offer.",
+    shippingNoteValue: "The price covers declared-value delivery, which PostNord requires for jewellery worth more than DKK 4,800. ",
+    shippingNoteEngraved: "If the total price including engraving exceeds DKK 4,800, the piece is sent by declared-value delivery for DKK 220. ",
     paymentText: "Payment is made by bank transfer once you have accepted our offer.",
     privacyText: "Read how we handle your information in our",
     privacyLink: "Privacy Policy",
@@ -2205,31 +2201,35 @@ formFields.forEach(([id, label]) => {
 const POSTNORD_LIMIT = 4800;
 const productPrice = prices[type][metal];
 const requiresValueDelivery = productPrice > POSTNORD_LIMIT;
+const deliveryPrice = requiresValueDelivery ? 220 : 60;
 
 setText("engravingHeading", t.engravingHeading);
 setText("engravingLabel", t.engravingLabel);
 setText("engravingNote", t.engravingNote);
 setText("shippingHeading", t.shippingHeading);
 setText("pickupLabel", t.pickup);
-setText("standardLabel", t.standard);
-setText("insuredLabel", t.insured);
 setText(
-  "shippingNote",
-  (requiresValueDelivery ? t.shippingNoteHigh : "") + t.shippingNote
+  "deliverLabel",
+  t.deliver + (isEnglish ? "DKK " + deliveryPrice : deliveryPrice + " kr.")
 );
+
+function updateShippingNote() {
+  let note = "";
+  if (requiresValueDelivery) note = t.shippingNoteValue;
+  else if ($("engravingCheck").checked) note = t.shippingNoteEngraved;
+  setText("shippingNote", note + t.shippingNote);
+}
+
+updateShippingNote();
 $("engravingText").placeholder = t.engravingText;
 $("engravingText").setAttribute("aria-label", t.engravingText);
-
-if (requiresValueDelivery) {
-  $("standardRow").hidden = true;
-  $("standardRow").querySelector("input").disabled = true;
-}
 
 $("engravingCheck").addEventListener("change", event => {
   const wanted = event.target.checked;
   $("engravingBox").hidden = !wanted;
   $("engravingText").disabled = !wanted;
   $("engravingText").required = wanted;
+  updateShippingNote();
 });
 
 document.querySelectorAll('input[name="shippingChoice"]').forEach(input => {
@@ -2251,8 +2251,9 @@ function fillOrderDetails() {
   $("requestedPrice").value = productPrice + " DKK";
   $("requestedDelivery").value = {
     pickup: "Afhentning i showroom (0 DKK)",
-    standard: "Almindelig forsendelse (60 DKK)",
-    value: "Værdiforsendelse (220 DKK)"
+    deliver: requiresValueDelivery
+      ? "Levering, værdiforsendelse (220 DKK)"
+      : "Levering (60 DKK)"
   }[choice];
   $("requestedEngraving").value =
     $("engravingCheck").checked ? "Ja, pris på forespørgsel" : "Nej";
